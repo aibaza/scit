@@ -1,0 +1,105 @@
+---
+import '../styles/global.css';
+import { SITE_URL, type Lang } from '../content/i18n';
+
+interface SeoProps {
+  lang: Lang;
+  title: string;
+  description: string;
+  path: string;
+  altPath: string;
+  altLang: Lang;
+}
+
+const { lang, title, description, path, altPath, altLang } = Astro.props as SeoProps;
+const canonical = new URL(path, SITE_URL).toString();
+const altCanonical = new URL(altPath, SITE_URL).toString();
+
+const schemaData = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'Soluții Complete IT',
+  url: SITE_URL,
+  image: 'https://images.unsplash.com/photo-1683322499436-f4383dd59f5a?auto=format&fit=crop&w=1920&q=80',
+  description,
+  areaServed: 'Romania',
+  serviceType: ['IT Infrastructure Services', 'Datacenter Operations', 'Cybersecurity', 'Video Surveillance'],
+  knowsAbout: ['Datacenters', 'Structured Cabling', 'Network Security', 'Alarm Systems', 'Predictive Maintenance'],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Servicii IT Integrate',
+    itemListElement: [
+      {
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: 'Audit și Proiectare Infrastructură IT' }
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: 'Implementare Datacenter și Securizare' }
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: 'Administrare și Suport Continuu' }
+      }
+    ]
+  }
+};
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={lang} href={canonical} />
+    <link rel="alternate" hreflang={altLang} href={altCanonical} />
+    <link rel="alternate" hreflang="x-default" href={new URL('/', SITE_URL).toString()} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Soluții Complete IT" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta
+      property="og:image"
+      content="https://images.unsplash.com/photo-1683322499436-f4383dd59f5a?auto=format&fit=crop&w=1920&q=80"
+    />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta
+      name="twitter:image"
+      content="https://images.unsplash.com/photo-1683322499436-f4383dd59f5a?auto=format&fit=crop&w=1920&q=80"
+    />
+
+    <script is:inline>
+      (() => {
+        const storedTheme = localStorage.getItem('sci-theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const selectedTheme = storedTheme || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', selectedTheme);
+      })();
+    </script>
+
+    <script type="application/ld+json" set:html={JSON.stringify(schemaData)} />
+  </head>
+  <body class="antialiased">
+    <slot />
+  </body>
+</html>

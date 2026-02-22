@@ -1,0 +1,12 @@
+---
+import { LandingPage } from '../components/landing/LandingPage';
+import { getLandingCopy } from '../content/i18n';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const lang = 'ro';
+const copy = getLandingCopy(lang);
+---
+
+<BaseLayout lang={lang} title={copy.seo.title} description={copy.seo.description} path="/" altPath="/en/" altLang="en">
+  <LandingPage client:load lang={lang} altLangHref="/en/" copy={copy} />
+</BaseLayout>
